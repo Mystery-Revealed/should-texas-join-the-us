@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Should Texas Join the U.S.?</title>
+<style>
+  /* ===== Should Texas Join the U.S.? — self-contained, no external resources ===== */
+  :root{
+    --parchment:#f4e9d2;
+    --parchment-deep:#e9d8b4;
+    --ink:#3a2a18;
+    --ink-soft:#6a533a;
+    --navy:#26364a;        /* FOR — Join the Union */
+    --navy-deep:#1a2635;
+    --clay:#b5502e;        /* AGAINST — Stay Independent */
+    --clay-deep:#8f3c20;
+    --amber:#d98a2b;
+    --amber-deep:#b5701c;
+    --gold:#c79a3b;
+    --card:#fffaf0;
+    --line:#cbb68d;
+    --shadow:0 6px 22px rgba(58,42,24,.18);
+    --focus:#1c62d6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #fbf3df 0%, var(--parchment) 55%, var(--parchment-deep) 100%);
+    line-height:1.5;
+    font-size:17px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 16px 24px;}
+
+  /* ---- Header ---- */
+  header.app-head{position:relative;text-align:center;margin-bottom:16px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);}
+  header.app-head .hero-bg{
+    position:absolute;inset:0;
+    background:
+      url('assets/images/hero.jpg') center 50% / cover no-repeat,
+      linear-gradient(160deg,#241608 0%,#2a2312 42%,#3a331a 72%,#4a3f22 100%);
+  }
+  header.app-head .hero-overlay{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(0,0,0,0) 40%, rgba(20,12,6,.55) 100%),
+      linear-gradient(180deg, rgba(26,16,8,.55) 0%, rgba(26,16,8,.30) 45%, rgba(26,16,8,.72) 100%);
+  }
+  header.app-head .hero-inner{position:relative;padding:34px 18px 28px;}
+  header.app-head .eyebrow{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:8px;text-shadow:0 1px 4px rgba(0,0,0,.5);
+  }
+  header.app-head h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(26px,5.4vw,44px);
+    margin:0 0 10px;
+    color:#fff8ea;
+    letter-spacing:.3px;
+    text-shadow:0 2px 12px rgba(0,0,0,.5);
+  }
+  header.app-head p.lede{
+    margin:0 auto;max-width:680px;
+    font-size:clamp(15px,2.4vw,18px);
+    color:#f3e9d2;
+    text-shadow:0 1px 6px rgba(0,0,0,.45);
+  }
+
+  /* ---- Progress ---- */
+  .progress-row{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:14px 0 6px;font-size:14px;font-weight:700;color:var(--ink-soft);
+    flex-wrap:wrap;text-align:center;
+  }
+  .progress-track{
+    width:min(320px,60vw);height:9px;border-radius:999px;background:#e2d3ab;
+    overflow:hidden;border:1px solid var(--line);
+  }
+  .progress-fill{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--amber),var(--gold));
+    transition:width .35s ease;
+  }
+
+  /* ---- Board ---- */
+  .board{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0;
+  }
+  @media (max-width:760px){ .board{grid-template-columns:1fr;} }
+
+  .side-col{
+    background:rgba(255,250,240,.5);border:1px solid var(--line);border-radius:16px;
+    padding:14px 14px 16px;
+  }
+  .side-col.for{border-top:5px solid var(--navy);}
+  .side-col.against{border-top:5px solid var(--clay);}
+  .side-head{text-align:center;margin-bottom:12px;}
+  .side-head .side-tag{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+    padding:4px 12px;border-radius:999px;margin-bottom:6px;
+  }
+  .side-col.for .side-tag{background:var(--navy);color:#fff;}
+  .side-col.against .side-tag{background:var(--clay);color:#fff;}
+  .side-head h2{font-family:Georgia,serif;margin:0 0 2px;font-size:clamp(18px,3vw,22px);color:var(--ink);}
+  .side-head .side-sub{margin:0;font-size:13px;color:var(--ink-soft);}
+
+  .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media (max-width:480px){ .card-grid{grid-template-columns:1fr;} }
+
+  /* ---- Flip card ---- */
+  :root{ --card-h:210px; }
+  .card-slot{ perspective:1400px; }
+  .flip-card{ position:relative; width:100%; height:var(--card-h); }
+  .flip-inner{
+    position:relative;width:100%;height:100%;
+    transition:transform .5s cubic-bezier(.2,.7,.3,1);
+    transform-style:preserve-3d;
+  }
+  .flip-card.is-flipped .flip-inner{ transform:rotateY(180deg); }
+  .flip-face{
+    position:absolute;inset:0;
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    background:var(--card);
+    display:flex;flex-direction:column;
+  }
+
+  /* front — mystery, face-down */
+  button.flip-front{
+    inset:0;padding:14px 10px;margin:0;border:2px solid var(--line);border-radius:12px;
+    background:
+      repeating-linear-gradient(135deg, rgba(58,42,24,.035) 0 10px, transparent 10px 20px),
+      var(--card);
+    color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
+  }
+  .flip-front .quote-mark{font-family:Georgia,serif;font-size:34px;line-height:1;opacity:.5;}
+  .side-col.for .flip-front .quote-mark{color:var(--navy);}
+  .side-col.against .flip-front .quote-mark{color:var(--clay);}
+  .flip-front .num-badge{
+    font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-soft);
+  }
+  .flip-front .tapme{font-size:12px;font-weight:700;color:var(--ink-soft);}
+  .flip-front.is-seen{opacity:.72;}
+  .flip-front.is-seen .tapme::after{content:" (seen)";font-weight:400;}
+
+  /* back face */
+  .flip-back{ transform:rotateY(180deg);padding:10px 12px 10px;text-align:left; }
+  .flip-back .voice-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+  .flip-back .medallion{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;overflow:hidden;
+    background:linear-gradient(160deg,#e7d7b3,#d8c49a);
+    display:flex;align-items:center;justify-content:center;position:relative;
+    border:2px solid var(--line);
+  }
+  .flip-back .medallion img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .flip-back .medallion .mono{font-family:Georgia,serif;font-weight:700;font-size:12px;color:#a98b58;}
+  .flip-back .voice-label{font-size:12px;font-weight:800;color:var(--ink);line-height:1.15;}
+  .flip-back .voice-label small{display:block;font-weight:600;font-size:10.5px;color:var(--ink-soft);}
+  .flip-back .scrollbox{overflow-y:auto;flex:1 1 auto;padding-right:2px;}
+  .flip-back .quote{
+    margin:0 0 5px;font-family:Georgia,serif;font-style:italic;font-size:14px;line-height:1.35;
+    color:var(--ink);
+  }
+  .side-col.for .flip-back .quote{color:var(--navy-deep);}
+  .side-col.against .flip-back .quote{color:var(--clay-deep);}
+  .flip-back .note{margin:0;font-size:11.5px;line-height:1.4;color:var(--ink-soft);}
+  .flip-back-btn{
+    align-self:flex-start;margin-top:5px;border:0;border-radius:7px;padding:3px 8px;
+    font-size:10.5px;font-weight:700;cursor:pointer;background:#e7dcc4;color:var(--ink);
+    border:1px solid var(--line);-webkit-tap-highlight-color:transparent;
+  }
+  .flip-back-btn:hover{background:#dccbab;}
+
+  button:focus-visible, input:focus-visible{
+    outline:3px solid var(--focus);outline-offset:2px;border-radius:8px;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .flip-inner{transition:none;transform:none !important;}
+    .flip-face{backface-visibility:visible;}
+    .flip-back{transform:none;display:none;}
+    .flip-front{display:flex;}
+    .flip-card.is-flipped .flip-front{display:none;}
+    .flip-card.is-flipped .flip-back{display:flex;}
+  }
+
+  /* ---- You Decide ---- */
+  .decide{
+    margin:26px 0 10px;padding:20px 18px 22px;border-radius:16px;text-align:center;
+    background:linear-gradient(160deg,#fffaf0,#f4e9d2);border:2px solid var(--line);box-shadow:var(--shadow);
+    position:relative;
+  }
+  .decide h2{font-family:Georgia,serif;margin:0 0 6px;font-size:clamp(20px,3.6vw,26px);color:var(--navy-deep);}
+  .decide .prompt{margin:0 auto 16px;max-width:520px;font-size:15px;color:var(--ink-soft);}
+  .decide .lock-hint{
+    margin:0 auto 14px;max-width:420px;font-size:13.5px;font-weight:700;color:var(--clay-deep);
+    background:#f7e7da;border:1px dashed var(--clay);border-radius:10px;padding:8px 12px;
+  }
+  .slider-wrap{max-width:520px;margin:0 auto 8px;}
+  .slider-labels{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;}
+  .slider-labels .lbl-against{color:var(--clay-deep);}
+  .slider-labels .lbl-for{color:var(--navy);}
+  input[type="range"]#decide-slider{
+    width:100%;height:10px;border-radius:999px;appearance:none;-webkit-appearance:none;
+    background:linear-gradient(90deg,var(--clay) 0%,var(--gold) 50%,var(--navy) 100%);
+    cursor:pointer;
+  }
+  input[type="range"]#decide-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+    background:#fff;border:3px solid var(--amber-deep);box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;
+  }
+  input[type="range"]#decide-slider::-moz-range-thumb{
+    width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--amber-deep);
+    box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer;
+  }
+  input[type="range"]#decide-slider:disabled{cursor:not-allowed;opacity:.45;}
+  .decide[data-locked="true"] input[type="range"]{pointer-events:none;opacity:.55;}
+  .slider-readout{margin:8px 0 16px;font-size:14px;font-weight:700;color:var(--ink);}
+  .lock-btn{
+    border:0;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:800;cursor:pointer;
+    background:var(--amber-deep);color:#fff;box-shadow:0 4px 14px rgba(181,112,28,.4);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lock-btn:hover:not(:disabled){background:#9c5c14;}
+  .lock-btn:disabled{background:#c9bda0;cursor:not-allowed;box-shadow:none;}
+  .privacy-line{margin:12px auto 0;max-width:420px;font-size:11.5px;color:var(--ink-soft);}
+
+  /* ---- Outcome panel ---- */
+  .outcome{
+    margin-top:18px;padding:20px 18px 22px;border-radius:16px;text-align:left;
+    background:var(--navy-deep);color:#f3e9d2;box-shadow:var(--shadow);
+    max-width:680px;margin-left:auto;margin-right:auto;
+    opacity:0;max-height:0;overflow:hidden;transition:opacity .5s ease;
+  }
+  .outcome.is-open{opacity:1;max-height:2000px;padding:20px 18px 22px;}
+  .outcome .kicker{
+    display:block;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:6px;
+  }
+  .outcome h2{font-family:Georgia,serif;margin:0 0 12px;font-size:clamp(20px,3.6vw,26px);color:#fff8ea;}
+  .outcome p{margin:0 0 12px;font-size:15px;line-height:1.6;}
+  .outcome .my-vote{
+    display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+    border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;margin-bottom:14px;
+  }
+  .outcome .bridge{
+    margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--amber);background:rgba(217,138,43,.14);
+    border-radius:0 8px 8px 0;font-style:italic;font-size:13.5px;
+  }
+  .outcome .reflect{
+    margin:12px 0 0;padding:10px 12px;border:1px dashed rgba(255,255,255,.35);border-radius:8px;
+    font-size:13.5px;
+  }
+
+  /* ---- Footer ---- */
+  footer.app-foot{ text-align:center;margin:22px 0 8px;font-size:13px;color:var(--ink-soft); }
+
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  @media (max-width:430px){
+    :root{ --card-h:186px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="app-head">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <span class="eyebrow">The Republic of Texas &middot; 1836&ndash;1845</span>
+        <h1>Should Texas Join the United States?</h1>
+        <p class="lede">For nine years, Texas was its own country &mdash; proud, broke, and in danger. Some said: join the United States. Others said: never. Flip the cards, hear both sides, then you decide.</p>
+      </div>
+    </header>
+
+    <div class="progress-row">
+      <span id="progress-text">0 of 9 voices heard</span>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <div class="board">
+      <section class="side-col for" aria-labelledby="for-head">
+        <div class="side-head">
+          <span class="side-tag">For</span>
+          <h2 id="for-head">Join the Union</h2>
+          <p class="side-sub">Why some said yes</p>
+        </div>
+        <div class="card-grid" id="grid-for" role="list" aria-label="Arguments for joining the Union"></div>
+      </section>
+
+      <section class="side-col against" aria-labelledby="against-head">
+        <div class="side-head">
+          <span class="side-tag">Against</span>
+          <h2 id="against-head">Stay Independent</h2>
+          <p class="side-sub">Why some said no</p>
+        </div>
+        <div class="card-grid" id="grid-against" role="list" aria-label="Arguments for staying independent"></div>
+      </section>
+    </div>
+
+    <section class="decide" id="decide-section" data-locked="false">
+      <h2>You Decide</h2>
+      <p class="prompt">You've heard all nine voices. Slide the star to where <em>you</em> stand.</p>
+      <p class="lock-hint" id="lock-hint">Flip all 9 cards to unlock your vote. (<span id="lock-hint-count">0</span>/9 flipped)</p>
+      <div class="slider-wrap">
+        <div class="slider-labels">
+          <span class="lbl-against">&larr; Stay Independent</span>
+          <span class="lbl-for">Join the Union &rarr;</span>
+        </div>
+        <input type="range" id="decide-slider" min="0" max="100" value="50" step="1"
+               disabled aria-label="Your position, from Stay Independent to Join the Union">
+      </div>
+      <p class="slider-readout" id="slider-readout">Right in the middle &mdash; truly torn.</p>
+      <button type="button" class="lock-btn" id="lock-btn" disabled>Lock in my vote &mdash; then see what really happened</button>
+      <p class="privacy-line">Your vote lives only on this screen. It is never saved or sent anywhere.</p>
+    </section>
+
+    <div class="outcome" id="outcome" aria-live="polite">
+      <span class="kicker">What Really Happened</span>
+      <h2>December 29, 1845</h2>
+      <p class="my-vote" id="my-vote-line"></p>
+      <p>In 1844, James K. Polk won the race for president by promising to bring Texas in. Congress agreed by a special vote called a <em>joint resolution</em>. On <strong>December 29, 1845</strong>, Texas became the <strong>28th state</strong> &mdash; the Lone Star flag came down, and the Stars and Stripes went up.</p>
+      <p>And the warning about war with Mexico? It came true. Within months, the United States and Mexico were at war &mdash; a war that would decide the borders of Texas itself.</p>
+      <p class="bridge">Where exactly was that border? That fight comes next &mdash; in the Border Dispute Map.</p>
+      <p class="reflect">Which card moved you most? Bring it to the class debate &mdash; and be ready to say why.</p>
+    </div>
+
+    <footer class="app-foot">
+      Made for 7th Grade Texas History &middot; TEKS 7.4B, 7.20D, 7.22D
+    </footer>
+  </div>
+
+  <p class="sr-only" id="live-region" aria-live="polite"></p>
+
+<script>
+/* ============================================================
+   DATA  (quotes locked from spec, notes written on Fable — see COPY.md)
+   ============================================================ */
+const VOICES = {
+  farmer:       { label:"A Texas Farmer",        sub:"Works the frontier",        image:"assets/images/farmer.jpg",       alt:"Portrait of a weathered Texas farmer in a plain work shirt, thoughtful." },
+  official:     { label:"A Texas Official",      sub:"Serves the Republic",       image:"assets/images/official.jpg",     alt:"Portrait of a Republic of Texas official in a dark coat, steady and proud." },
+  senator:      { label:"A U.S. Senator",        sub:"Speaks for the North",      image:"assets/images/senator.jpg",      alt:"Portrait of a Northern U.S. senator in formal 1840s dress, stern and sure." },
+  expansionist: { label:"A U.S. Expansionist",   sub:"Wants sea to sea",          image:"assets/images/expansionist.jpg", alt:"Portrait of a confident American expansionist in a traveling coat, eyes on the horizon." }
+};
+
+const CARDS = [
+  { id:"c1", side:"for",     voice:"official",     text:"The debt is drowning us; the Union pays its bills.",
+    note:"The Republic of Texas owed millions of dollars it could not pay back. Its paper money lost value fast. Joining the U.S. offered a way out of the hole." },
+  { id:"c2", side:"for",     voice:"farmer",       text:"Mexico still calls us a runaway province — the U.S. Army is protection.",
+    note:"Mexico never agreed that Texas was free. Mexican troops even captured San Antonio twice in 1842. Families on the frontier wanted a strong army close by." },
+  { id:"c3", side:"for",     voice:"farmer",       text:"Mail, money, courts that work — statehood is order.",
+    note:"In the Republic, mail was slow, money was shaky, and courts were few and far between. Statehood promised the everyday things a government should do." },
+  { id:"c4", side:"for",     voice:"expansionist", text:"Manifest Destiny — the flag should reach the Rio Grande.",
+    note:"Many Americans believed the U.S. was meant to spread across the whole continent. They called this idea Manifest Destiny — and Texas was the next step." },
+  { id:"c5", side:"for",     voice:"expansionist", text:"If we don't take Texas as a friend, Britain courts her as a partner.",
+    note:"Britain wanted to trade with Texas and keep it independent. Americans feared a powerful British friend sitting right on their border." },
+  { id:"c6", side:"against", voice:"official",     text:"We bled for this flag; why fold it after nine years?",
+    note:"Texans had won their freedom at San Jacinto. Leaders like President Mirabeau Lamar dreamed of Texas growing into a great nation of its own." },
+  { id:"c7", side:"against", voice:"farmer",       text:"Statehood means Washington's rules on our affairs.",
+    note:"As its own country, Texas answered to no one. As a state, laws made nearly 1,500 miles away in Washington would reach every farm and town." },
+  { id:"c8", side:"against", voice:"senator",      text:"Annexation means certain war with Mexico.",
+    note:"Annexation means adding new land to a country. Mexico warned that if the U.S. took Texas, it would mean war. This was no empty threat." },
+  { id:"c9", side:"against", voice:"senator",      text:"Texas enters as a slave state and tips the balance.",
+    note:"Slavery was legal in Texas, and this was the loudest objection in the U.S. Adding Texas meant more power in Congress for states where people were enslaved. Many Northerners said no to annexation because of it." }
+];
+
+/* ============================================================
+   BUILD CARDS
+   ============================================================ */
+const gridFor = document.getElementById('grid-for');
+const gridAgainst = document.getElementById('grid-against');
+const liveRegion = document.getElementById('live-region');
+const seen = new Set();
+
+function monogram(label){
+  return label.replace(/^A /,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+}
+
+function buildCard(c, indexInSide){
+  const v = VOICES[c.voice];
+  const slot = document.createElement('div');
+  slot.className = 'card-slot';
+  slot.setAttribute('role','listitem');
+
+  const card = document.createElement('div');
+  card.className = 'flip-card';
+  card.id = 'card-' + c.id;
+
+  card.innerHTML = `
+    <div class="flip-inner">
+      <button type="button" class="flip-front" aria-expanded="false"
+              aria-label="Face-down argument card, ${c.side === 'for' ? 'For joining the Union' : 'For staying independent'}. Tap to flip.">
+        <span class="quote-mark" aria-hidden="true">&#8220;</span>
+        <span class="num-badge">Voice ${indexInSide}</span>
+        <span class="tapme">Tap to flip</span>
+      </button>
+
+      <div class="flip-face flip-back" role="group" aria-label="${v.label}'s argument">
+        <div class="voice-row">
+          <span class="medallion">
+            <span class="mono" aria-hidden="true">${monogram(v.label)}</span>
+            <img src="${v.image}" alt="${v.alt}" loading="lazy">
+          </span>
+          <span class="voice-label">${v.label}<small>${v.sub}</small></span>
+        </div>
+        <div class="scrollbox">
+          <p class="quote">&ldquo;${c.text}&rdquo;</p>
+          <p class="note">${c.note}</p>
+        </div>
+        <button type="button" class="flip-back-btn">&#8634; Flip face down</button>
+      </div>
+    </div>
+  `;
+
+  const front = card.querySelector('.flip-front');
+  const backBtn = card.querySelector('.flip-back-btn');
+  const back = card.querySelector('.flip-back');
+  const img = card.querySelector('.medallion img');
+  img.addEventListener('error', () => { img.style.display = 'none'; });
+
+  function flip(open){
+    card.classList.toggle('is-flipped', open);
+    front.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open){
+      back.setAttribute('tabindex','-1'); back.focus({preventScroll:true});
+      if (!seen.has(c.id)){
+        seen.add(c.id);
+        front.classList.add('is-seen');
+        updateProgress();
+      }
+    } else {
+      front.focus({preventScroll:true});
+    }
+  }
+  front.addEventListener('click', () => flip(true));
+  backBtn.addEventListener('click', () => flip(false));
+
+  slot.appendChild(card);
+  return slot;
+}
+
+let forCount = 0, againstCount = 0;
+CARDS.forEach(c => {
+  if (c.side === 'for'){ forCount++; gridFor.appendChild(buildCard(c, forCount)); }
+  else { againstCount++; gridAgainst.appendChild(buildCard(c, againstCount)); }
+});
+
+/* ============================================================
+   PROGRESS + SLIDER GATE
+   ============================================================ */
+const progressText = document.getElementById('progress-text');
+const progressFill = document.getElementById('progress-fill');
+const lockHint = document.getElementById('lock-hint');
+const lockHintCount = document.getElementById('lock-hint-count');
+const slider = document.getElementById('decide-slider');
+const sliderReadout = document.getElementById('slider-readout');
+const lockBtn = document.getElementById('lock-btn');
+const decideSection = document.getElementById('decide-section');
+
+function updateProgress(){
+  const n = seen.size;
+  progressText.textContent = n + ' of 9 voices heard';
+  progressFill.style.width = Math.round((n/9)*100) + '%';
+  lockHintCount.textContent = n;
+  if (n >= CARDS.length){
+    slider.disabled = false;
+    lockBtn.disabled = false;
+    lockHint.style.display = 'none';
+    liveRegion.textContent = 'All voices heard. Your vote is unlocked.';
+  }
+}
+updateProgress();
+
+function readoutFor(val){
+  if (val === 50) return 'Right in the middle — truly torn.';
+  if (val < 50){
+    const strength = val <= 15 ? 'Firmly' : val <= 35 ? 'Leaning' : 'Slightly leaning';
+    return strength + ' toward Stay Independent.';
+  }
+  const strength = val >= 85 ? 'Firmly' : val >= 65 ? 'Leaning' : 'Slightly leaning';
+  return strength + ' toward Join the Union.';
+}
+slider.addEventListener('input', () => {
+  sliderReadout.textContent = readoutFor(Number(slider.value));
+});
+
+/* ============================================================
+   LOCK IN VOTE + REVEAL OUTCOME
+   ============================================================ */
+const outcome = document.getElementById('outcome');
+const myVoteLine = document.getElementById('my-vote-line');
+
+lockBtn.addEventListener('click', () => {
+  const val = Number(slider.value);
+  decideSection.dataset.locked = 'true';
+  slider.disabled = true;
+  lockBtn.disabled = true;
+  lockBtn.textContent = 'Vote locked ✓';
+  myVoteLine.textContent = 'You voted: ' + readoutFor(val);
+  outcome.classList.add('is-open');
+  outcome.hidden = false;
+  outcome.scrollIntoView({ behavior:'smooth', block:'start' });
+  liveRegion.textContent = 'Your vote is locked in. Here is what really happened.';
+});
+</script>
+</body>
+</html>
